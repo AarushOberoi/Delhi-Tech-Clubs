@@ -1,0 +1,245 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<div id="map"></div>
+<aside id="club-placard" aria-hidden="true">
+  <div class="placard-heatmap-bar"></div>
+  <div class="placard-inner">
+    <div class="placard-header">
+      <div class="placard-logo-wrap" id="placard-logo-wrap"><img id="placard-logo" src="" alt="" /></div>
+      <div class="placard-title-group">
+        <h2 id="placard-name" class="placard-title"></h2>
+        <p id="placard-fullname" class="placard-subtitle"></p>
+      </div>
+      <button id="placard-close" class="placard-close" type="button" aria-label="Close club card">&times;</button>
+    </div>
+    <div class="placard-heat-meta">
+      <span class="placard-heat-dots"><span class="placard-heat-dot"></span> THERMAL NODE ACTIVE</span>
+      <span id="placard-coords"></span>
+    </div>
+    <p id="placard-desc" class="placard-description"></p>
+    <div class="placard-grid">
+      <div class="placard-stat">
+        <span class="placard-label">Founded</span>
+        <span id="placard-founded" class="placard-value"></span>
+      </div>
+      <div class="placard-stat">
+        <span class="placard-label">Located In</span>
+        <span id="placard-location" class="placard-value"></span>
+      </div>
+      <div class="placard-stat full">
+        <span id="placard-school" class="placard-value"></span>
+      </div>
+      <div class="placard-stat full">
+        <span class="placard-label">Flagship Event</span>
+        <span id="placard-event" class="placard-value"></span>
+      </div>
+    </div>
+    <div id="placard-tags" class="placard-tags"></div>
+    <div id="placard-links" class="placard-links"></div>
+  </div>
+</aside>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+const map = new maplibregl.Map({
+  container: "map",
+  style: {
+    version: 8,
+    sources: { osm: { type: "vector", url: "https://tiles.openfreemap.org/planet" } },
+    layers: [
+      { id: "bg",        type: "background",     paint: { "background-color": "#000" } },
+      { id: "landuse",   type: "fill",   source: "osm", "source-layer": "landuse",       paint: { "fill-color": "#0d0d0d" } },
+      { id: "park",      type: "fill",   source: "osm", "source-layer": "park",          paint: { "fill-color": "#140505" } },
+      { id: "water",     type: "fill",   source: "osm", "source-layer": "water",         paint: { "fill-color": "#220000" } },
+      { id: "roads",     type: "line",   source: "osm", "source-layer": "transportation",paint: { "line-color": "#9b0000", "line-width": ["interpolate",["linear"],["zoom"],8,0.3,15,2.5] } },
+      { id: "buildings", type: "fill-extrusion", source: "osm", "source-layer": "building", minzoom: 13,
+        paint: { "fill-extrusion-color": "#4a0000", "fill-extrusion-height": ["get","render_height"], "fill-extrusion-base": ["get","render_min_height"], "fill-extrusion-opacity": 0.9 } }
+    ]
+  },
+  center: [77.15, 28.55], zoom: 10.5, pitch: 60, bearing: -20,
+  maxPitch: 80, maxBounds: [[76.7,27.9],[77.7,29.0]], attributionControl: false
+});
+
+const home = { center: [77.15, 28.55], zoom: 10.5, pitch: 60, bearing: -20 };
+const placard = document.getElementById("club-placard");
+const placardClose = document.getElementById("placard-close");
+let clubsData = [];
+let activeMarkerEl = null;
+
+function buildHeatGeoJSON(selectedName) {
+  return {
+    type: "FeatureCollection",
+    features: clubsData.map(c => ({
+      type: "Feature",
+      properties: {
+        name: c.name,
+        weight: c.name === selectedName ? 1.8 : 0.75
+      },
+      geometry: { type: "Point", coordinates: c.pos }
+    }))
+  };
+}
+
+function updateHeatLayer(selectedName) {
+  const src = map.getSource("clubs-heat");
+  if (src) src.setData(buildHeatGeoJSON(selectedName));
+}
+
+function closePlacard(flyHome) {
+  placard.classList.remove("visible");
+  placard.setAttribute("aria-hidden", "true");
+  if (activeMarkerEl) {
+    activeMarkerEl.classList.remove("active");
+    activeMarkerEl = null;
+  }
+  updateHeatLayer(null);
+  if (flyHome) map.flyTo({ ...home, duration: 1500 });
+}
+
+function openPlacard(club, markerEl) {
+  if (activeMarkerEl) activeMarkerEl.classList.remove("active");
+  activeMarkerEl = markerEl;
+  if (activeMarkerEl) activeMarkerEl.classList.add("active");
+
+  const logoWrap = document.getElementById("placard-logo-wrap");
+  if (club.logo) {
+    logoWrap.innerHTML = '<img id="placard-logo" src="' + club.logo + '" alt="' + club.name + ' logo" />';
+  } else {
+    logoWrap.innerHTML = '<span class="placard-logo-fallback">' + (club.abbr || club.name.slice(0, 2).toUpperCase()) + '</span>';
+  }
+
+  document.getElementById("placard-name").textContent = club.name;
+  document.getElementById("placard-fullname").textContent = club.fullName || club.school || "";
+
+  document.getElementById("placard-coords").textContent =
+    club.pos[1].toFixed(4) + "° N, " + club.pos[0].toFixed(4) + "° E";
+  document.getElementById("placard-desc").textContent = club.description || "";
+  document.getElementById("placard-founded").textContent = club.founded || "—";
+  document.getElementById("placard-location").textContent = club.location || "Delhi NCR";
+  document.getElementById("placard-school").textContent = club.school || "—";
+  document.getElementById("placard-event").textContent = club.event || "—";
+
+  const tagsEl = document.getElementById("placard-tags");
+  tagsEl.innerHTML = "";
+  (club.focus || []).forEach(tag => {
+    const span = document.createElement("span");
+    span.className = "placard-tag";
+    span.textContent = tag;
+    tagsEl.appendChild(span);
+  });
+
+  const linksEl = document.getElementById("placard-links");
+  linksEl.innerHTML = "";
+
+  if (club.website) {
+    const a = document.createElement("a");
+    a.className = "placard-link";
+    a.href = club.website;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.textContent = "Website ↗";
+    linksEl.appendChild(a);
+  }
+  if (club.github) {
+    const a = document.createElement("a");
+    a.className = "placard-link secondary";
+    a.href = club.github;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.textContent = "GitHub ↗";
+    linksEl.appendChild(a);
+  }
+  if (club.linkedin) {
+    const a = document.createElement("a");
+    a.className = "placard-link secondary";
+    a.href = club.linkedin;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.textContent = "LinkedIn ↗";
+    linksEl.appendChild(a);
+  }
+
+  const mapsLink = document.createElement("a");
+  mapsLink.className = "placard-link secondary";
+  const mapsQuery = [club.school, club.location].filter(Boolean).join(", ");
+  mapsLink.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(mapsQuery);
+  mapsLink.target = "_blank";
+  mapsLink.rel = "noopener noreferrer";
+  mapsLink.textContent = "Location ↗";
+  linksEl.appendChild(mapsLink);
+
+  updateHeatLayer(club.name);
+  placard.classList.add("visible");
+  placard.setAttribute("aria-hidden", "false");
+}
+
+placardClose.addEventListener("click", e => {
+  e.stopPropagation();
+  closePlacard(true);
+});
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && placard.classList.contains("visible")) {
+    closePlacard(true);
+  }
+});
+
+map.on("click", () => closePlacard(true));
+
+const mapLoaded = new Promise(resolve => {
+  if (map.loaded()) resolve();
+  else map.on("load", resolve);
+});
+
+Promise.all([
+  fetch("/clubs/clubs.json").then(r => r.json()),
+  mapLoaded
+]).then(([clubs]) => {
+  clubsData = clubs;
+
+  map.addSource("clubs-heat", {
+    type: "geojson",
+    data: buildHeatGeoJSON(null)
+  });
+
+  map.addLayer({
+    id: "clubs-heatmap",
+    type: "heatmap",
+    source: "clubs-heat",
+    paint: {
+      "heatmap-weight": ["get", "weight"],
+      "heatmap-intensity": ["interpolate", ["linear"], ["zoom"], 9, 0.85, 16, 1.8],
+      "heatmap-radius": ["interpolate", ["linear"], ["zoom"], 9, 26, 15.5, 58],
+      "heatmap-opacity": 0.72,
+      "heatmap-color": [
+        "interpolate", ["linear"], ["heatmap-density"],
+        0, "rgba(0, 0, 0, 0)",
+        0.2, "rgba(120, 0, 0, 0.35)",
+        0.45, "rgba(225, 6, 0, 0.65)",
+        0.7, "rgba(255, 85, 0, 0.85)",
+        1, "rgba(255, 196, 0, 0.95)"
+      ]
+    }
+  });
+
+  clubs.forEach(club => {
+    let el;
+    if (club.logo) {
+      el = document.createElement("img");
+      el.className = "logo";
+      el.src = club.logo;
+    } else {
+      el = document.createElement("div");
+      el.className = "logo-badge " + ((club.type || "School").toLowerCase());
+      el.textContent = club.abbr || club.name.slice(0, 2).toUpperCase();
+    }
+    el.title = club.name + " (" + club.school + ")";
+    el.addEventListener("click", e => {
+      e.stopPropagation();
+      map.flyTo({ center: club.pos, zoom: 15.5, pitch: 65, duration: 1500 });
+      openPlacard(club, el);
+    });
+    new maplibregl.Marker({ element: el })
+      .setLngLat(club.pos)
+      .addTo(map);
+  });
+});
+</script>
