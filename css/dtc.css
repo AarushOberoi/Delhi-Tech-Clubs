@@ -20,8 +20,255 @@
     cursor: pointer;
     display: block;
     filter: drop-shadow(0 0 6px #e10600);
+    transition: transform 0.2s ease, filter 0.2s ease;
 }
 
-.logo:hover {
-    filter: drop-shadow(0 0 12px #e10600);
+.logo:hover,
+.logo.active {
+    transform: scale(1.18);
+    filter: drop-shadow(0 0 14px #ff3b00) drop-shadow(0 0 4px #ffb300);
+}
+
+/* Heat-Map Placard / Playcard */
+#club-placard {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    width: min(390px, calc(100vw - 32px));
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    z-index: 20;
+    background: radial-gradient(circle at 12% 8%, rgba(225, 6, 0, 0.22), transparent 55%),
+                radial-gradient(circle at 90% 90%, rgba(255, 94, 0, 0.14), transparent 55%),
+                rgba(10, 6, 6, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 68, 0, 0.42);
+    border-radius: 14px;
+    box-shadow: 0 0 32px rgba(225, 6, 0, 0.28), inset 0 0 24px rgba(225, 6, 0, 0.08);
+    color: #f4f4f5;
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px) scale(0.98);
+    transition: opacity 0.26s ease, transform 0.26s ease;
+}
+
+#club-placard.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+}
+
+.placard-heatmap-bar {
+    height: 4px;
+    width: 100%;
+    border-radius: 14px 14px 0 0;
+    background: linear-gradient(90deg, #3b0000 0%, #9b0000 30%, #e10600 58%, #ff5500 82%, #ffb300 100%);
+}
+
+.placard-inner {
+    padding: 18px 20px 20px;
+}
+
+.placard-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.placard-logo-wrap {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 68, 0, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px;
+    box-shadow: 0 0 14px rgba(225, 6, 0, 0.25);
+}
+
+.placard-logo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.placard-title-group {
+    flex: 1;
+    min-width: 0;
+}
+
+.placard-title {
+    margin: 0;
+    font-size: 1.18rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #ffffff;
+    line-height: 1.25;
+}
+
+.placard-subtitle {
+    margin: 2px 0 0;
+    font-size: 0.78rem;
+    color: #fca5a5;
+    line-height: 1.3;
+}
+
+.placard-close {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #d4d4d8;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.placard-close:hover {
+    background: rgba(225, 6, 0, 0.35);
+    border-color: #ff4500;
+    color: #fff;
+}
+
+.placard-heat-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 10px;
+    margin-bottom: 14px;
+    border-radius: 8px;
+    background: rgba(225, 6, 0, 0.1);
+    border: 1px solid rgba(255, 68, 0, 0.24);
+    font-size: 0.72rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    color: #fdba74;
+}
+
+.placard-heat-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.placard-heat-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ff4500;
+    box-shadow: 0 0 8px #ff4500;
+}
+
+.placard-description {
+    margin: 0 0 14px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #e4e4e7;
+}
+
+.placard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.placard-stat {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 9px;
+    padding: 9px 11px;
+}
+
+.placard-stat.full {
+    grid-column: 1 / -1;
+}
+
+.placard-label {
+    display: block;
+    font-size: 0.67rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #f87171;
+    margin-bottom: 3px;
+    font-weight: 600;
+}
+
+.placard-value {
+    display: block;
+    font-size: 0.82rem;
+    color: #fafafa;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.placard-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.placard-tag {
+    font-size: 0.72rem;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(225, 6, 0, 0.16);
+    border: 1px solid rgba(255, 85, 0, 0.35);
+    color: #fed7aa;
+    font-weight: 500;
+}
+
+.placard-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.placard-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: #fff;
+    background: linear-gradient(135deg, #b91c1c, #ea580c);
+    border: 1px solid rgba(255, 165, 0, 0.35);
+    transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.placard-link:hover {
+    filter: brightness(1.15);
+    transform: translateY(-1px);
+}
+
+.placard-link.secondary {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+@media (max-width: 640px) {
+    #club-placard {
+        top: auto;
+        bottom: 16px;
+        right: 16px;
+        left: 16px;
+        width: auto;
+        max-height: 62vh;
+    }
 }
