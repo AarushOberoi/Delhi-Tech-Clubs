@@ -7,27 +7,43 @@
     "school": "Bal Bharati Public School, Pitampura",
     "founded": "2017",
     "location": "Pitampura, North-West Delhi",
-    "focus": ["Programming", "3D Design", "Pitching", "Workshops"],
+    "focus": [
+      "Programming",
+      "3D Design",
+      "Pitching",
+      "Workshops"
+    ],
     "event": "Byte.IT (Annual Tech Symposium)",
-    "description": "Founded in 2017 at Bal Bharati Public School, Pitampura, Byte is a student tech collective hosting Byte.IT—a paperless inter-school symposium drawing 45+ Delhi NCR schools.",
+    "description": "Founded in 2017 at Bal Bharati Public School, Pitampura, Byte is a student tech collective hosting Byte.IT\u2014a paperless inter-school symposium drawing 45+ Delhi NCR schools.",
     "website": "https://byteclub.co.in/",
     "linkedin": "https://www.linkedin.com/company/byte-club-bbps",
-    "pos": [77.10707246223143, 28.69084169826507],
+    "pos": [
+      77.10707246223143,
+      28.69084169826507
+    ],
     "logo": "/clubs/byte.svg"
   },
   {
     "name": "Core",
     "abbr": "CR",
     "type": "School",
-    "fullName": "C.O.Я.E — Computer Obsessed Radical Enthusiasts",
+    "fullName": "C.O.\u042f.E \u2014 Computer Obsessed Radical Enthusiasts",
     "school": "Delhi Public School, Dwarka",
     "founded": "2008",
     "location": "Sector 3, Dwarka, South-West Delhi",
-    "focus": ["Programming", "Design", "Hardware", "Tech Circuit"],
+    "focus": [
+      "Programming",
+      "Design",
+      "Hardware",
+      "Tech Circuit"
+    ],
     "event": "CORE Annual Inter-School Symposium",
-    "description": "Instituted in 2008 by students of DPS Dwarka, C.O.Я.E promotes competence and excellence in computer science and IT, running training campgrounds and winning national tech events.",
+    "description": "Instituted in 2008 by students of DPS Dwarka, C.O.\u042f.E promotes competence and excellence in computer science and IT, running training campgrounds and winning national tech events.",
     "website": "https://coreisus.com/",
-    "pos": [77.04740459268443, 28.605954853829886],
+    "pos": [
+      77.04740459268443,
+      28.605954853829886
+    ],
     "logo": "/clubs/core.svg"
   },
   {
@@ -38,26 +54,41 @@
     "school": "Mount Carmel School, Dwarka",
     "founded": "2025",
     "location": "Sector 22, Dwarka, South-West Delhi",
-    "focus": ["Robotics", "Atal Tinkering Lab", "Prototyping"],
+    "focus": [
+      "Robotics",
+      "Atal Tinkering Lab",
+      "Prototyping"
+    ],
     "event": "TinkerVerse (RoboCombat & Botball)",
     "description": "Launched in 2025 out of Mount Carmel School Dwarka's Atal Tinkering Lab, TinkerVerse is an inter-school robotics and innovation fest featuring RoboCombat, Botball, and MathBot.",
     "website": "",
-    "pos": [77.05858150270093, 28.560654852740395],
+    "pos": [
+      77.05858150270093,
+      28.560654852740395
+    ],
     "logo": "/clubs/tk.svg"
   },
   {
     "name": "Wartex",
     "abbr": "WX",
     "type": "School",
-    "fullName": "Wartex — Team Technocrats",
+    "fullName": "Wartex \u2014 Team Technocrats",
     "school": "Shaheed Rajpal DAV Public School (SRDAV)",
     "founded": "2015",
     "location": "Dayanand Vihar, East Delhi",
-    "focus": ["Cryptic Hunts", "Robo Wars", "Video Editing", "Design"],
+    "focus": [
+      "Cryptic Hunts",
+      "Robo Wars",
+      "Video Editing",
+      "Design"
+    ],
     "event": "WARTEX & ATL Tinkerfest",
     "description": "The computer club of SRDAV Dayanand Vihar has hosted the annual WARTEX inter-school tech fest since 2015, welcoming 1,000+ participants from 50+ schools across coding, gaming, and robotics.",
     "website": "https://davdayanandvihar.net/B3B7A382-23B4-4B12-BB9F-EFA96E6057BB/CMS/Page/Clubs",
-    "pos": [77.304772, 28.647071],
+    "pos": [
+      77.304772,
+      28.647071
+    ],
     "logo": "/clubs/wartex.svg"
   },
   {
@@ -68,11 +99,20 @@
     "school": "Delhi Public School, R.K. Puram",
     "founded": "1992",
     "location": "Sector 12, R.K. Puram, South Delhi",
-    "focus": ["Research", "Programming", "ML", "Robotics", "Quizzing"],
+    "focus": [
+      "Research",
+      "Programming",
+      "ML",
+      "Robotics",
+      "Quizzing"
+    ],
     "event": "EXUN (Annual International Tech Symposium)",
     "description": "Founded in 1992 by Mr. Mukesh Kumar at DPS R.K. Puram, Exun Clan is one of India's oldest and foremost high-school tech societies, with 300+ members and alumni and 22+ annual symposium events.",
     "website": "https://exunclan.com/",
-    "pos": [77.17651934405129, 28.572002269314872],
+    "pos": [
+      77.17651934405129,
+      28.572002269314872
+    ],
     "logo": "/clubs/exun.svg"
   },
   {
@@ -83,27 +123,42 @@
     "school": "Indraprastha World School",
     "founded": "2017",
     "location": "Paschim Vihar, West Delhi",
-    "focus": ["Computer Science", "Filmmaking", "Video Production"],
+    "focus": [
+      "Computer Science",
+      "Filmmaking",
+      "Video Production"
+    ],
     "event": "XENIUM (Annual Tech Festival)",
     "description": "The computer club of Indraprastha World School, Paschim Vihar, hosting its annual tech festival XENIUM and collaborating with Indraprastha Studio on digital media and short films.",
     "website": "https://www.ipwspv.com/",
-    "pos": [77.10307882367823, 28.674182815855065],
+    "pos": [
+      77.10307882367823,
+      28.674182815855065
+    ],
     "logo": "/clubs/opcode.svg"
   },
   {
     "name": "Bits 'n' Bytes",
     "abbr": "BB",
     "type": "School",
-    "fullName": "Bits 'n' Bytes — The Technology Club",
+    "fullName": "Bits 'n' Bytes \u2014 The Technology Club",
     "school": "Modern School, Barakhamba Road",
     "founded": "1986",
     "location": "Barakhamba Road, Central Delhi",
-    "focus": ["Coding", "IT Quizzing", "Workshops", "Seminars"],
+    "focus": [
+      "Coding",
+      "IT Quizzing",
+      "Workshops",
+      "Seminars"
+    ],
     "event": "Access (Annual Inter-School Symposium)",
-    "description": "Founded in 1986–87 at Modern School, Barakhamba Road, Bits 'n' Bytes is one of Delhi's pioneering school computer societies and hosts the annual Access IT symposium.",
+    "description": "Founded in 1986\u201387 at Modern School, Barakhamba Road, Bits 'n' Bytes is one of Delhi's pioneering school computer societies and hosts the annual Access IT symposium.",
     "website": "http://www.modernschool.net/clubs-societies.php",
-    "pos": [77.2294, 28.6283],
-    "logo": ""
+    "pos": [
+      77.2294,
+      28.6283
+    ],
+    "logo": "/clubs/bitsnbytes.svg"
   },
   {
     "name": "Code Warriors",
@@ -113,12 +168,20 @@
     "school": "Delhi Public School, Vasant Kunj",
     "founded": "1997",
     "location": "Sector C, Vasant Kunj, South Delhi",
-    "focus": ["Web & Software Dev", "2D/3D Animation", "Video/Audio", "Quizzing"],
+    "focus": [
+      "Web & Software Dev",
+      "2D/3D Animation",
+      "Video/Audio",
+      "Quizzing"
+    ],
     "event": "Code Wars (Annual Tech Symposium)",
     "description": "Started in 1997 at DPS Vasant Kunj, Code Warriors is a 30-member tech club known for software projects, IOI qualifiers, and hosting the annual Code Wars symposium.",
     "website": "https://www.dpsvasantkunj.com/wosidemenu.aspx?SubCat=CODE%20WARRIORS&Category=CLUBS",
-    "pos": [77.1525, 28.5245],
-    "logo": ""
+    "pos": [
+      77.1525,
+      28.5245
+    ],
+    "logo": "/clubs/codewarriors.svg"
   },
   {
     "name": "Pyrotech",
@@ -128,13 +191,22 @@
     "school": "Tagore International School, Vasant Vihar",
     "founded": "2001",
     "location": "Paschimi Marg, Vasant Vihar, South Delhi",
-    "focus": ["Web Dev", "3D Modeling", "Filmmaking", "Robotics", "Music Prod"],
+    "focus": [
+      "Web Dev",
+      "3D Modeling",
+      "Filmmaking",
+      "Robotics",
+      "Music Prod"
+    ],
     "event": "Ordin@trix & Crypt@trix",
     "description": "The student tech collective at Tagore International School, Vasant Vihar, organizing Ordin@trix (26th edition in 2026) and Crypt@trix across coding, 3D design, and digital media.",
     "website": "https://pyrotechclub.github.io/",
     "github": "https://github.com/PyrotechClub",
-    "pos": [77.1588, 28.5568],
-    "logo": ""
+    "pos": [
+      77.1588,
+      28.5568
+    ],
+    "logo": "/clubs/pyrotech.svg"
   },
   {
     "name": "MINET",
@@ -144,27 +216,43 @@
     "school": "The Mother's International School",
     "founded": "2006",
     "location": "Sri Aurobindo Marg, Hauz Khas, South Delhi",
-    "focus": ["Design", "Software Development", "Creative Technology"],
+    "focus": [
+      "Design",
+      "Software Development",
+      "Creative Technology"
+    ],
     "event": "X (MINET X Annual Symposium)",
     "description": "Active for two decades at The Mother's International School, MINET is a collective of student designers and developers hosting X, an annual Delhi NCR technology symposium.",
     "website": "https://www.minet.co/brochure.pdf",
-    "pos": [77.2017, 28.5406],
-    "logo": ""
+    "pos": [
+      77.2017,
+      28.5406
+    ],
+    "logo": "/clubs/minet.svg"
   },
   {
     "name": "WarP",
     "abbr": "WP",
     "type": "School",
-    "fullName": "WarP — The Computer Club",
+    "fullName": "WarP \u2014 The Computer Club",
     "school": "Delhi Public School, Mathura Road",
     "founded": "2006",
     "location": "Mathura Road, Central Delhi",
-    "focus": ["Coding", "AI", "Robotics", "Web Design", "Cybersecurity"],
+    "focus": [
+      "Coding",
+      "AI",
+      "Robotics",
+      "Web Design",
+      "Cybersecurity"
+    ],
     "event": "WarP & Infinitus Symposium",
     "description": "The computer club of DPS Mathura Road nurturing student talent in AI, robotics, game dev, and cybersecurity (in collaboration with CYBR) through workshops and inter-school fests.",
     "website": "https://www.dpsmathuraroad.org/clubs-and-societies.php",
-    "pos": [77.2435, 28.5945],
-    "logo": ""
+    "pos": [
+      77.2435,
+      28.5945
+    ],
+    "logo": "/clubs/warp.svg"
   },
   {
     "name": "XINO",
@@ -174,12 +262,20 @@
     "school": "Delhi Public School, Rohini",
     "founded": "2011",
     "location": "Sector 24, Rohini, North-West Delhi",
-    "focus": ["Programming", "Cryptography", "Design", "Quizzing"],
+    "focus": [
+      "Programming",
+      "Cryptography",
+      "Design",
+      "Quizzing"
+    ],
     "event": "XINO Annual Computer Symposium",
     "description": "Founded in 2011 at DPS Rohini, XINO is a student-run computer society hosting the annual XINO symposium with 500+ participants across coding, quizzing, and creative tech.",
     "website": "https://dpsrkp.net/author/v1wp/page/83/",
-    "pos": [77.1095, 28.7325],
-    "logo": ""
+    "pos": [
+      77.1095,
+      28.7325
+    ],
+    "logo": "/clubs/xino.svg"
   },
   {
     "name": "Force",
@@ -189,28 +285,43 @@
     "school": "Apeejay School, Sheikh Sarai",
     "founded": "2015",
     "location": "Sheikh Sarai / Panchsheel Park, South Delhi",
-    "focus": ["Python", "Cyber Code", "Creative Tech"],
+    "focus": [
+      "Python",
+      "Cyber Code",
+      "Creative Tech"
+    ],
     "event": "Force Fest",
-    "description": "The technology club of Apeejay School, Sheikh Sarai, hosting Force Fest—an inter-school tech competition featuring programming, cyber challenges, and digital creativity.",
+    "description": "The technology club of Apeejay School, Sheikh Sarai, hosting Force Fest\u2014an inter-school tech competition featuring programming, cyber challenges, and digital creativity.",
     "website": "https://www.apeejay.edu/",
-    "pos": [77.2215, 28.5382],
-    "logo": ""
+    "pos": [
+      77.2215,
+      28.5382
+    ],
+    "logo": "/clubs/force.svg"
   },
   {
     "name": "ProjectBeta",
     "abbr": "PB",
     "type": "School",
-    "fullName": "ProjectBeta — IT Club",
+    "fullName": "ProjectBeta \u2014 IT Club",
     "school": "Sanskriti School",
     "founded": "2016",
     "location": "Chanakyapuri, Central Delhi",
-    "focus": ["Programming", "Web Development", "Quizzing", "Creative Tech"],
+    "focus": [
+      "Programming",
+      "Web Development",
+      "Quizzing",
+      "Creative Tech"
+    ],
     "event": "ProjectBeta Annual IT Fest",
     "description": "The student IT club of Sanskriti School, Chanakyapuri, organizing the ProjectBeta inter-school fest and building open-source quiz and tournament tools.",
     "website": "https://github.com/project-beta",
     "github": "https://github.com/project-beta",
-    "pos": [77.1815, 28.5968],
-    "logo": ""
+    "pos": [
+      77.1815,
+      28.5968
+    ],
+    "logo": "/clubs/projectbeta.svg"
   },
   {
     "name": "Crypticon",
@@ -220,12 +331,19 @@
     "school": "Maharaja Agarsain Public School",
     "founded": "2020",
     "location": "Ashok Vihar Phase IV, North-West Delhi",
-    "focus": ["Web Design", "Coding", "Creative Tech"],
+    "focus": [
+      "Web Design",
+      "Coding",
+      "Creative Tech"
+    ],
     "event": "Crypticon & Aura",
     "description": "The student technology club at Maharaja Agarsain Public School, Ashok Vihar, hosting the annual inter-school tech fest Crypticon.",
     "website": "https://www.mapsashokvihar.net/notice-board.php",
-    "pos": [77.1745, 28.6915],
-    "logo": ""
+    "pos": [
+      77.1745,
+      28.6915
+    ],
+    "logo": "/clubs/crypticon.svg"
   },
   {
     "name": "Inno-Inspire",
@@ -235,27 +353,41 @@
     "school": "Venkateshwar International School",
     "founded": "2020",
     "location": "Sector 10, Dwarka, South-West Delhi",
-    "focus": ["STEM", "Project Building", "Tech Problem-Solving"],
+    "focus": [
+      "STEM",
+      "Project Building",
+      "Tech Problem-Solving"
+    ],
     "event": "VIS Skill Pathway & STEM Showcase",
     "description": "The student-led Science and Technology Club at Venkateshwar International School, Dwarka, dedicated to hands-on STEM projects and technology-driven problem-solving.",
     "website": "https://www.vis10dwarka.com/clubs-societies.html",
-    "pos": [77.0582, 28.5828],
-    "logo": ""
+    "pos": [
+      77.0582,
+      28.5828
+    ],
+    "logo": "/clubs/innoinspire.svg"
   },
   {
     "name": "DevClub IITD",
     "abbr": "DC",
     "type": "College",
-    "fullName": "DevClub — Developers & Software Club",
+    "fullName": "DevClub \u2014 Developers & Software Club",
     "school": "Indian Institute of Technology (IIT) Delhi",
     "founded": "2017",
     "location": "Hauz Khas, South Delhi",
-    "focus": ["Software Engineering", "Web & Mobile", "Campus Products"],
+    "focus": [
+      "Software Engineering",
+      "Web & Mobile",
+      "Campus Products"
+    ],
     "event": "Tryst (IIT Delhi Tech Fest)",
     "description": "Founded in 2017 at IIT Delhi, DevClub is the institute's premier student software development club, building campus-wide tools like IITD Connect and IITD Wiki.",
     "website": "https://devclub.in/",
-    "pos": [77.1926, 28.5450],
-    "logo": ""
+    "pos": [
+      77.1926,
+      28.545
+    ],
+    "logo": "/clubs/devclub.svg"
   },
   {
     "name": "ANCC IITD",
@@ -265,27 +397,41 @@
     "school": "Indian Institute of Technology (IIT) Delhi",
     "founded": "2017",
     "location": "Hauz Khas, South Delhi",
-    "focus": ["Competitive Programming", "Algorithms", "ICPC"],
+    "focus": [
+      "Competitive Programming",
+      "Algorithms",
+      "ICPC"
+    ],
     "event": "Tryst Coding Contests",
     "description": "IIT Delhi's official competitive programming and algorithms club under CAIC, mentoring students for ICPC and hosting campus coding contests.",
     "website": "https://ancc-iitd.github.io/",
-    "pos": [77.1912, 28.5462],
-    "logo": ""
+    "pos": [
+      77.1912,
+      28.5462
+    ],
+    "logo": "/clubs/ancc.svg"
   },
   {
     "name": "ARIES IITD",
     "abbr": "AR",
     "type": "College",
-    "fullName": "ARIES — Artificial Intelligence Society",
+    "fullName": "ARIES \u2014 Artificial Intelligence Society",
     "school": "Indian Institute of Technology (IIT) Delhi",
     "founded": "2019",
     "location": "Hauz Khas, South Delhi",
-    "focus": ["Artificial Intelligence", "Machine Learning", "Research"],
+    "focus": [
+      "Artificial Intelligence",
+      "Machine Learning",
+      "Research"
+    ],
     "event": "Tryst AI/ML Hackathons",
     "description": "The Artificial Intelligence Society at IIT Delhi, driving student-led AI/ML research, reading groups, and applied deep-learning projects.",
     "website": "https://ariesiitd.com/",
-    "pos": [77.1938, 28.5442],
-    "logo": ""
+    "pos": [
+      77.1938,
+      28.5442
+    ],
+    "logo": "/clubs/aries.svg"
   },
   {
     "name": "IEEE DTU",
@@ -295,12 +441,20 @@
     "school": "Delhi Technological University (DTU)",
     "founded": "1983",
     "location": "Shahbad Daulatpur, Rohini, North-West Delhi",
-    "focus": ["Robotics", "Embedded Systems", "Software", "Research"],
+    "focus": [
+      "Robotics",
+      "Embedded Systems",
+      "Software",
+      "Research"
+    ],
     "event": "Techweek & Invictus",
     "description": "With over four decades of legacy at DTU (formerly DCE), IEEE DTU is one of Delhi's oldest and largest student technical branches, hosting workshops and national hackathons.",
     "website": "https://dtu.ac.in/",
-    "pos": [77.1177, 28.7501],
-    "logo": ""
+    "pos": [
+      77.1177,
+      28.7501
+    ],
+    "logo": "/clubs/ieeedtu.svg"
   },
   {
     "name": "AUV DTU",
@@ -310,12 +464,19 @@
     "school": "Delhi Technological University (DTU)",
     "founded": "2007",
     "location": "Shahbad Daulatpur, Rohini, North-West Delhi",
-    "focus": ["Autonomous Robotics", "Computer Vision", "Marine Engineering"],
+    "focus": [
+      "Autonomous Robotics",
+      "Computer Vision",
+      "Marine Engineering"
+    ],
     "event": "RoboSub International Competition",
     "description": "DTU's multidisciplinary student robotics team engineering industrial-grade autonomous underwater vehicles (AUVs) for international RoboSub competitions.",
     "website": "https://dtu.ac.in/",
-    "pos": [77.1162, 28.7492],
-    "logo": ""
+    "pos": [
+      77.1162,
+      28.7492
+    ],
+    "logo": "/clubs/auvdtu.svg"
   },
   {
     "name": "IEEE NSUT",
@@ -325,28 +486,42 @@
     "school": "Netaji Subhas University of Technology (NSUT)",
     "founded": "2001",
     "location": "Sector 3, Dwarka, South-West Delhi",
-    "focus": ["Engineering", "AI & Robotics", "Hackathons"],
+    "focus": [
+      "Engineering",
+      "AI & Robotics",
+      "Hackathons"
+    ],
     "event": "Moksha-Innovision & IEEE Day",
     "description": "Active since 2001 at NSUT Dwarka, IEEE NSUT organizes technical conferences, coding sprints, and hardware competitions across the university.",
     "website": "https://www.nsut.ac.in/",
     "linkedin": "https://www.linkedin.com/company/ieee-nsut",
-    "pos": [77.0379, 28.6101],
-    "logo": ""
+    "pos": [
+      77.0379,
+      28.6101
+    ],
+    "logo": "/clubs/ieeensut.svg"
   },
   {
     "name": "FooBar IIITD",
     "abbr": "FB",
     "type": "College",
-    "fullName": "FooBar — Programming Club",
+    "fullName": "FooBar \u2014 Programming Club",
     "school": "IIIT-Delhi (Indraprastha Institute of Information Technology)",
     "founded": "2013",
     "location": "Okhla Phase III, South-East Delhi",
-    "focus": ["Competitive Coding", "Algorithms", "ICPC"],
+    "focus": [
+      "Competitive Coding",
+      "Algorithms",
+      "ICPC"
+    ],
     "event": "Esya (IIIT-Delhi Tech Fest)",
     "description": "Founded in 2013 at IIIT-Delhi, FooBar is the institute's competitive programming club, training teams for ICPC, Google Code Jam, and HackerCup.",
     "website": "https://www.iiitd.ac.in/",
-    "pos": [77.2732, 28.5459],
-    "logo": ""
+    "pos": [
+      77.2732,
+      28.5459
+    ],
+    "logo": "/clubs/foobar.svg"
   },
   {
     "name": "ACM IGDTUW",
@@ -356,12 +531,20 @@
     "school": "Indira Gandhi Delhi Technical University for Women (IGDTUW)",
     "founded": "2011",
     "location": "Kashmere Gate, North Delhi",
-    "focus": ["Data Science", "ML", "Web Dev", "Women in STEM"],
+    "focus": [
+      "Data Science",
+      "ML",
+      "Web Dev",
+      "Women in STEM"
+    ],
     "event": "Espectro, Advaya & Innerve",
     "description": "The student technical chapter of IGDTUW's IT department, running Espectro and Advaya since 2011 alongside workshops in ML, IoT, and software engineering.",
     "website": "https://acm-igdtuw.github.io/",
-    "pos": [77.2324, 28.6653],
-    "logo": ""
+    "pos": [
+      77.2324,
+      28.6653
+    ],
+    "logo": "/clubs/acmigdtuw.svg"
   },
   {
     "name": "NITD Tech Club",
@@ -371,27 +554,41 @@
     "school": "National Institute of Technology (NIT) Delhi",
     "founded": "2010",
     "location": "Narela, North Delhi",
-    "focus": ["Robotics", "Coding", "AI & Data Science"],
+    "focus": [
+      "Robotics",
+      "Coding",
+      "AI & Data Science"
+    ],
     "event": "TerraTechnica (Annual Tech Fest)",
     "description": "The central technical and robotics collective at NIT Delhi, driving coding competitions, robotics builds, and the annual TerraTechnica festival.",
     "website": "https://nitdelhi.ac.in/",
-    "pos": [77.1332, 28.8167],
-    "logo": ""
+    "pos": [
+      77.1332,
+      28.8167
+    ],
+    "logo": "/clubs/nitd.svg"
   },
   {
     "name": "BLITZ",
     "abbr": "BZ",
     "type": "College",
-    "fullName": "BLITZ — Brilliant Information Technology Zealots",
+    "fullName": "BLITZ \u2014 Brilliant Information Technology Zealots",
     "school": "Keshav Mahavidyalaya, University of Delhi",
     "founded": "2001",
     "location": "Pitampura, North-West Delhi",
-    "focus": ["Competitive Coding", "Research Projects", "Seminars"],
+    "focus": [
+      "Competitive Coding",
+      "Research Projects",
+      "Seminars"
+    ],
     "event": "Code Sprint & Blitzkrieg",
     "description": "The Computer Science society of Keshav Mahavidyalaya (Delhi University), organizing coding competitions like Code Sprint, seminars, and alumni mentorship.",
     "website": "https://keshav.du.ac.in/",
-    "pos": [77.1213, 28.6873],
-    "logo": ""
+    "pos": [
+      77.1213,
+      28.6873
+    ],
+    "logo": "/clubs/blitz.svg"
   },
   {
     "name": "TSG GTBIT",
@@ -401,11 +598,18 @@
     "school": "Guru Tegh Bahadur Institute of Technology (GGSIPU)",
     "founded": "2002",
     "location": "Rajouri Garden, West Delhi",
-    "focus": ["Software Dev", "AI/ML", "Technical Competitions"],
+    "focus": [
+      "Software Dev",
+      "AI/ML",
+      "Technical Competitions"
+    ],
     "event": "Net-Crunch & Neologic",
     "description": "Founded in 2002 at GTBIT Rajouri Garden, TSG promotes hands-on engineering ('Learn by doing') through 14+ technical events per semester and industry guest lectures.",
     "website": "https://www.gtbit.ac.in/technical-society",
-    "pos": [77.1165, 28.6315],
-    "logo": ""
+    "pos": [
+      77.1165,
+      28.6315
+    ],
+    "logo": "/clubs/tsggtbit.svg"
   }
 ]
