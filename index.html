@@ -303,11 +303,20 @@
 </script></div>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <div id="map"></div>
+<div class="map-controls">
+  <div class="map-filter-bar" role="group" aria-label="Filter clubs">
+    <button class="map-filter-btn active" data-filter="All" type="button">All (<span id="count-all">0</span>)</button>
+    <button class="map-filter-btn" data-filter="School" type="button">Schools (<span id="count-school">0</span>)</button>
+    <button class="map-filter-btn" data-filter="College" type="button">Colleges (<span id="count-college">0</span>)</button>
+    <button id="directory-toggle" class="map-filter-btn" type="button">List ▾</button>
+  </div>
+  <div id="club-directory" aria-label="All Delhi Tech Clubs"></div>
+</div>
 <aside id="club-placard" aria-hidden="true">
   <div class="placard-heatmap-bar"></div>
   <div class="placard-inner">
     <div class="placard-header">
-      <div class="placard-logo-wrap"><img id="placard-logo" src="" alt="" /></div>
+      <div class="placard-logo-wrap" id="placard-logo-wrap"><img id="placard-logo" src="" alt="" /></div>
       <div class="placard-title-group">
         <h2 id="placard-name" class="placard-title"></h2>
         <p id="placard-fullname" class="placard-subtitle"></p>
@@ -315,7 +324,7 @@
       <button id="placard-close" class="placard-close" type="button" aria-label="Close club card">&times;</button>
     </div>
     <div class="placard-heat-meta">
-      <span class="placard-heat-dots"><span class="placard-heat-dot"></span> THERMAL NODE ACTIVE</span>
+      <span class="placard-heat-dots"><span class="placard-heat-dot"></span> THERMAL NODE <span id="placard-type" class="placard-type-badge"></span></span>
       <span id="placard-coords"></span>
     </div>
     <p id="placard-desc" class="placard-description"></p>
@@ -365,13 +374,18 @@ const map = new maplibregl.Map({
 const home = { center: [77.15, 28.55], zoom: 10.5, pitch: 60, bearing: -20 };
 const placard = document.getElementById("club-placard");
 const placardClose = document.getElementById("placard-close");
+const directoryEl = document.getElementById("club-directory");
+const directoryToggle = document.getElementById("directory-toggle");
 let clubsData = [];
+let markerRecords = [];
+let currentFilter = "All";
 let activeMarkerEl = null;
 
 function buildHeatGeoJSON(selectedName) {
+  const visibleClubs = clubsData.filter(c => currentFilter === "All" || c.type === currentFilter);
   return {
     type: "FeatureCollection",
-    features: clubsData.map(c => ({
+    features: visibleClubs.map(c => ({
       type: "Feature",
       properties: {
         name: c.name,
@@ -403,10 +417,20 @@ function openPlacard(club, markerEl) {
   activeMarkerEl = markerEl;
   if (activeMarkerEl) activeMarkerEl.classList.add("active");
 
-  document.getElementById("placard-logo").src = club.logo;
-  document.getElementById("placard-logo").alt = club.name + " logo";
+  const logoWrap = document.getElementById("placard-logo-wrap");
+  if (club.logo) {
+    logoWrap.innerHTML = '<img id="placard-logo" src="' + club.logo + '" alt="' + club.name + ' logo" />';
+  } else {
+    logoWrap.innerHTML = '<span class="placard-logo-fallback">' + (club.abbr || club.name.slice(0, 2).toUpperCase()) + '</span>';
+  }
+
   document.getElementById("placard-name").textContent = club.name;
   document.getElementById("placard-fullname").textContent = club.fullName || club.school || "";
+  const typeBadge = document.getElementById("placard-type");
+  const clubType = club.type || "School";
+  typeBadge.textContent = clubType;
+  typeBadge.className = "placard-type-badge " + clubType.toLowerCase();
+
   document.getElementById("placard-coords").textContent =
     club.pos[1].toFixed(4) + "° N, " + club.pos[0].toFixed(4) + "° E";
   document.getElementById("placard-desc").textContent = club.description || "";
@@ -426,13 +450,22 @@ function openPlacard(club, markerEl) {
 
   const linksEl = document.getElementById("placard-links");
   linksEl.innerHTML = "";
+
+  const mapsLink = document.createElement("a");
+  mapsLink.className = "placard-link";
+  mapsLink.href = "https://www.google.com/maps/search/?api=1&query=" + club.pos[1] + "," + club.pos[0];
+  mapsLink.target = "_blank";
+  mapsLink.rel = "noopener noreferrer";
+  mapsLink.textContent = "Google Maps ↗";
+  linksEl.appendChild(mapsLink);
+
   if (club.website) {
     const a = document.createElement("a");
-    a.className = "placard-link";
+    a.className = "placard-link secondary";
     a.href = club.website;
     a.target = "_blank";
     a.rel = "noopener noreferrer";
-    a.textContent = "Official Website ↗";
+    a.textContent = "Website ↗";
     linksEl.appendChild(a);
   }
   if (club.github) {
@@ -444,11 +477,69 @@ function openPlacard(club, markerEl) {
     a.textContent = "GitHub ↗";
     linksEl.appendChild(a);
   }
+  if (club.linkedin) {
+    const a = document.createElement("a");
+    a.className = "placard-link secondary";
+    a.href = club.linkedin;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.textContent = "LinkedIn ↗";
+    linksEl.appendChild(a);
+  }
 
   updateHeatLayer(club.name);
   placard.classList.add("visible");
   placard.setAttribute("aria-hidden", "false");
 }
+
+function renderDirectory() {
+  directoryEl.innerHTML = "";
+  const filtered = markerRecords.filter(r => currentFilter === "All" || (r.club.type || "School") === currentFilter);
+  filtered.forEach(({ club, el }) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "directory-item";
+    const clubType = club.type || "School";
+    btn.innerHTML =
+      '<span><span class="directory-item-name"></span><span class="directory-item-sub"></span></span>' +
+      '<span class="directory-item-type ' + clubType.toLowerCase() + '">' + clubType + '</span>';
+    btn.querySelector(".directory-item-name").textContent = club.name;
+    btn.querySelector(".directory-item-sub").textContent = club.school + " · " + club.location;
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      map.flyTo({ center: club.pos, zoom: 15.5, pitch: 65, offset: [0, -95], duration: 1500 });
+      openPlacard(club, el);
+    });
+    directoryEl.appendChild(btn);
+  });
+}
+
+function applyFilter(filter) {
+  currentFilter = filter;
+  document.querySelectorAll(".map-filter-btn[data-filter]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.filter === filter);
+  });
+  markerRecords.forEach(({ club, el }) => {
+    const show = filter === "All" || (club.type || "School") === filter;
+    el.style.display = show ? "" : "none";
+  });
+  updateHeatLayer(null);
+  renderDirectory();
+}
+
+document.querySelectorAll(".map-filter-btn[data-filter]").forEach(btn => {
+  btn.addEventListener("click", e => {
+    e.stopPropagation();
+    closePlacard(false);
+    applyFilter(btn.dataset.filter);
+  });
+});
+
+directoryToggle.addEventListener("click", e => {
+  e.stopPropagation();
+  const open = directoryEl.classList.toggle("open");
+  directoryToggle.textContent = open ? "List ▴" : "List ▾";
+});
 
 placardClose.addEventListener("click", e => {
   e.stopPropagation();
@@ -473,6 +564,9 @@ Promise.all([
   mapLoaded
 ]).then(([clubs]) => {
   clubsData = clubs;
+  document.getElementById("count-all").textContent = clubs.length;
+  document.getElementById("count-school").textContent = clubs.filter(c => (c.type || "School") === "School").length;
+  document.getElementById("count-college").textContent = clubs.filter(c => c.type === "College").length;
 
   map.addSource("clubs-heat", {
     type: "geojson",
@@ -500,10 +594,17 @@ Promise.all([
   });
 
   clubs.forEach(club => {
-    const el = document.createElement("img");
-    el.className = "logo";
-    el.src = club.logo;
-    el.title = club.name;
+    let el;
+    if (club.logo) {
+      el = document.createElement("img");
+      el.className = "logo";
+      el.src = club.logo;
+    } else {
+      el = document.createElement("div");
+      el.className = "logo-badge " + ((club.type || "School").toLowerCase());
+      el.textContent = club.abbr || club.name.slice(0, 2).toUpperCase();
+    }
+    el.title = club.name + " (" + club.school + ")";
     el.addEventListener("click", e => {
       e.stopPropagation();
       map.flyTo({ center: club.pos, zoom: 15.5, pitch: 65, duration: 1500 });
@@ -512,7 +613,10 @@ Promise.all([
     new maplibregl.Marker({ element: el })
       .setLngLat(club.pos)
       .addTo(map);
+    markerRecords.push({ club, el });
   });
+
+  renderDirectory();
 });
 </script>
 
